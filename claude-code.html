@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="assets/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code -projektit | Abdi Mire</title>
+<meta name="description" content="Tekoälyavusteisia projekteja, jotka Abdi Mire on rakentanut Claude Coden kanssa: mitä tein, millä työtavalla ja mitä opin.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Code -projektit | Abdi Mire">
+<meta property="og:description" content="Tekoälyavusteisia projekteja, jotka Abdi Mire on rakentanut Claude Coden kanssa: mitä tein, millä työtavalla ja mitä opin.">
+<meta property="og:url" content="https://mireabdi.fi/claude-code.html">
+<meta property="og:image" content="https://mireabdi.fi/assets/headshot.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101113'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="assets/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main-content">Siirry sisältöön</a>
+<header class="site-header">
+  <nav class="wrap" aria-label="Päävalikko">
+    <a class="logo" href="index.html">Abdi Mire</a>
+    <ul class="nav-links">
+        <li><a href="projects.html">Projektit</a></li>
+        <li><a href="claude-code.html" aria-current="page">Claude Code</a></li>
+        <li><a href="about.html">Minusta</a></li>
+        <li><a href="resume.html">Ansioluettelo</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Vaihda tumma tai vaalea teema">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <div class="page-intro">
+    <div class="wrap">
+      <h1 class="page-heading">Claude <span class="nowrap">Code -projektit</span></h1>
+      <div class="prose">
+        <p>Claude Code on Anthropicin tekoälytyökalu, jonka kanssa voi rakentaa ohjelmistoja keskustelemalla. Se lukee koodia, kirjoittaa sitä ja ajaa komentoja suoraan omalla koneellani. Olen käyttänyt tekoälyä noin 3 vuotta ja Claude Codea noin vuoden. Aloin käyttää Claude Codea uteliaisuudesta: halusin nähdä, kuinka pitkälle pääsen rakentamaan oikeita asioita ilman kehittäjätaustaa.</p>
+        <p>Siitä tuli silti enemmän kuin kokeilu. Se pakotti minut opettelemaan asiat kunnolla: käyttämään Gitiä, etenemään suunnitelman mukaan improvisoinnin sijaan ja tarkistamaan oman työni ennen kuin sanon sen valmiiksi. En usko löytäneeni mitään oikotietä. Tämä on pikemminkin tapa, jolla opin rakentamaan asioita oikein.</p>
+        <p>Tälle sivulle kokoan tekoälyavusteisia projektejani, jotka olen tehnyt Claude Coden kanssa. Jokaisen projektin kohdalla kerron, millä työtavalla tein sen ja mitä opin.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap case-tools">
+    <button type="button" class="expand-all" data-expand-all aria-pressed="false">Avaa kaikki</button>
+  </div>
+
+  <article class="case-entry section">
+    <div class="wrap">
+      <details class="case-details" id="servicenow-portaali">
+        <summary>
+        <p class="case-meta">Projekti 01 · Työtapa: konteksti ensin, REST API · ServiceNow</p>
+        <h2 class="case-title">ServiceNow-portaali REST API:n kautta</h2>
+        <p class="case-teaser">Projektipyyntöjen portaali, lomake, roolit ja oikeudet ServiceNow'hun REST API:n kautta.</p>
+        <p class="row-tags"><span>ServiceNow</span><span>REST API</span><span>Flow Designer</span></p>
+        </summary>
+        <div class="case-body">
+        <figure class="case-shot">
+          <img src="assets/servicenow/esihenkilo-etusivu.jpg" width="1280" height="720" alt="ServiceNow-portaalin esihenkilön etusivu, jossa odottavat hyväksynnät" loading="lazy">
+          <figcaption>Esihenkilön etusivu. Testidataa.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Isoin Claude Code -projektini. Toimin liiketoiminta-analyytikkona viiden hengen tiimissä Haaga-Helian ServiceNow/ITIL-kurssilla, joka toteutettiin yhteistyössä Sofigaten kanssa. Tiimi teki ratkaisusta ensimmäisen version, mutta portaalia siinä ei vielä ollut. Kokeilin rakentaa sellaisen omaan kehitysinstanssiini Claude Coden avulla. Annoin sille ensin ServiceNow'n dokumentaation, tehtävänannon ja tiimin suunnitelman, minkä jälkeen se teki portaalin, lomakkeen, roolit ja oikeudet REST API:n kautta. Tarkistin muutokset, rakensin hyväksyntäflow'n itse Flow Designerissa ja testasin ratkaisun eri rooleilla. Kokeilu onnistui, ja loppuesityksessä demottiin minun versiotani.</p>
+
+          <h3 class="section-label">Opittua</h3>
+          <p>Tekoälylle pitää antaa riittävästi kontekstia ennen ensimmäistä muutosta, ja jokainen muutos pitää tarkistaa itse.</p>
+        </div>
+        <a class="case-link" href="projects.html#servicenow-projektipyynnot">Katso projekti</a>
+        <a class="case-link" href="https://github.com/Mireabdi/Helpdesk-Portfolio/blob/main/05-servicenow-projektipyynnot/README.md" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="case-entry section">
+    <div class="wrap">
+      <details class="case-details" id="tyoasemakatsastus">
+        <summary>
+        <p class="case-meta">Projekti 02 · Työtapa: suunnitelma ensin (superpowers) · PowerShell</p>
+        <h2 class="case-title">Työasemakatsastus</h2>
+        <p class="case-teaser">PowerShell-skripti, joka tarkistaa hitaan koneen ja kokoaa tuloksen yhteen HTML-raporttiin.</p>
+        <p class="row-tags"><span>PowerShell</span><span>Windows</span><span>HTML</span></p>
+        </summary>
+        <div class="case-body">
+        <div class="prose">
+          <p>PowerShell-skripti, joka käy läpi samat asiat kuin tukihenkilö, kun käyttäjä kertoo koneen olevan hidas: levytilan, Windows-päivitykset, tärkeät palvelut, virhelokit, verkkoyhteyden, käynnissäoloajan ja muistin käytön. Tuloksista syntyy yksi HTML-raportti, jonka voi liittää tikettiin. Värikoodauksesta näkee heti, mihin kannattaa tarttua ensin.</p>
+          <p>Rakensin sen superpowers-työnkululla: ensin tarkentavat kysymykset ja lyhyt suunnitelma, jonka hyväksyin ennen koodausta. Ajoin skriptin omalla koneellani sekä PowerShell 5.1:llä että 7:llä, ja repon esimerkkiraportti on siitä ajosta. Ennen julkaisua vaihdoin raportista koneen nimen ja operaattorin DNS-osoitteet yleisiin.</p>
+  
+          <h3 class="section-label">Opittua</h3>
+          <p>Windowsin pikakäynnistys (Fast Startup) on oletuksena päällä, jolloin "Sammuta" ei nollaa käynnissäoloaikaa. Käyttäjä voi siis sanoa sammuttaneensa koneen eilen, vaikka se on ollut käynnissä viikkoja. Siksi raportti neuvoo käyttämään nimenomaan "Käynnistä uudelleen" -toimintoa, kun kone on ollut pitkään päällä.</p>
+        </div>
+        <a class="case-link" href="https://github.com/Mireabdi/ClaudeCode/tree/main/tyoasemakatsastus" target="_blank" rel="noopener noreferrer">Katso repo GitHubissa</a>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="case-entry section">
+    <div class="wrap">
+      <details class="case-details" id="tama-sivusto">
+        <summary>
+        <p class="case-meta">Projekti 03 · Työtapa: agent teams · HTML/CSS</p>
+        <h2 class="case-title">Tämä sivusto</h2>
+        <p class="case-teaser">Portfolion uudistus monisivuiseksi sivustoksi agent teams -työtavalla.</p>
+        <p class="row-tags"><span>HTML</span><span>CSS</span><span>Git</span></p>
+        </summary>
+        <div class="case-body">
+        <div class="prose">
+          <p>Uudistin portfolioni yhden sivun versiosta monisivuiseksi agent teams -toiminnolla. Yksi agentti koordinoi työtä, ja muut hoitivat tyylioppaan, tekstit ja sivujen rakentamisen omissa worktreissaan. Jokaisen työ tarkistettiin ja korjattiin ennen yhdistämistä.</p>
+          <p>Joulukuussa 2026 uudistin ulkoasun ja tekstit uudelleen Claude Coden kanssa.</p>
+  
+          <h3 class="section-label">Opittua</h3>
+          <p>Tyyliopas kirjoitettiin ja hyväksyttiin ennen kuin yhtään sivua rakennettiin. Juuri se piti usean agentin työn yhtenäisenä: kun jokin oli epäselvää, vastaus löytyi oppaasta eikä kenenkään arvauksesta.</p>
+        </div>
+        <a class="case-link" href="https://github.com/Mireabdi/mireabdi.github.io" target="_blank" rel="noopener noreferrer">Katso repo GitHubissa</a>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="case-entry section">
+    <div class="wrap">
+      <details class="case-details" id="yt-resume">
+        <summary>
+        <p class="case-meta">Projekti 04 · Chrome-laajennus · JavaScript</p>
+        <h2 class="case-title">YT Resume</h2>
+        <p class="case-teaser">Chrome-laajennus, joka muistaa, mihin kohtaan YouTube-videota jäit, ja jatkaa siitä.</p>
+        <p class="row-tags"><span>JavaScript</span><span>Chrome-laajennus</span><span>Git</span></p>
+        </summary>
+        <div class="case-body">
+        <figure class="case-shot case-shot--narrow">
+          <img class="theme-img-light" src="assets/yt-resume-popup-light.png" width="382" height="490" alt="YT Resume -laajennuksen ponnahdusikkuna vaalealla teemalla: lista tallennetuista videoista, joissa on pikkukuva, otsikko ja edistymispalkki" loading="lazy">
+          <img class="theme-img-dark" src="assets/yt-resume-popup-dark.png" width="382" height="490" alt="YT Resume -laajennuksen ponnahdusikkuna tummalla teemalla: lista tallennetuista videoista, joissa on pikkukuva, otsikko ja edistymispalkki" loading="lazy">
+          <figcaption>Ponnahdusikkuna. Kuvassa on esimerkkidataa.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Chrome-laajennus, joka muistaa, mihin kohtaan YouTube-videota jäit, ja jatkaa siitä uudelleen avattaessa. Se toimii myös sivun uudelleenlatauksen ja selaimen uudelleenkäynnistyksen yli sekä silloin, kun siirtyy videosta toiseen. Pienessä ponnahdusikkunassa näkee tallennetut videot, ja asetuksista voi säätää esimerkiksi sitä, kuinka monta sekuntia ennen jäämiskohtaa toisto jatkuu.</p>
+          <p>Laajennus odottaa mainosten loppumista ennen jatkamista ja näyttää soittimen kulmassa pienen ilmoituksen "Resumed at 1:57" sekä <em>Start over</em> -painikkeen. Se ei tallenna lyhyitä videoita eikä suoria lähetyksiä, ja se unohtaa videot, jotka katsoo loppuun. Koodi on pelkkää JavaScriptiä ilman riippuvuuksia, eikä laajennus tarvitse muuta lupaa kuin <code>storage</code>.</p>
+  
+          <h3 class="section-label">Opittua</h3>
+          <p>YouTube tallentaa katselukohdan itsekin, jos katseluhistoria on päällä, ja jatkaa videota siitä. Laajennus tallentaa kohdan omaan selainmuistiinsa riippumatta katseluhistoriasta, joten sen piti ensin selvittää, kumpi kohta on oikea. Siksi se vertaa soittimen kohtaa omaan tallennukseensa ja siirtyy vain, jos ero on yli viisi sekuntia. YouTube ei myöskään lataa sivua uudelleen videoiden välillä, joten tallennus ja jatkaminen piti kytkeä sivun omiin siirtymätapahtumiin.</p>
+        </div>
+        <a class="case-link" href="https://github.com/Mireabdi/yt-resume" target="_blank" rel="noopener noreferrer">Katso repo GitHubissa</a>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="case-entry section">
+    <div class="wrap">
+      <details class="case-details" id="napsu">
+        <summary>
+        <p class="case-meta">Projekti 05 · Chrome-laajennus · JavaScript</p>
+        <h2 class="case-title">Napsu</h2>
+        <p class="case-teaser">Chrome-laajennus, joka ottaa kuvakaappauksen ja kopioi sen heti leikepöydälle.</p>
+        <p class="row-tags"><span>JavaScript</span><span>Chrome-laajennus</span></p>
+        </summary>
+        <div class="case-body">
+        <div class="prose">
+          <p>Chrome-laajennus, joka ottaa kuvakaappauksen ja kopioi sen suoraan leikepöydälle. Kuvaa ei tarvitse tallentaa tiedostoksi ja etsiä sitten kansiosta, vaan sen voi liittää heti viestiin, dokumenttiin tai tikettiin.</p>
+        </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <section class="contact wrap">
+    <h2>Ota yhteyttä</h2>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:mire.abdirahman97@gmail.com">mire.abdirahman97@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/abdimire/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn" href="https://github.com/Mireabdi" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span id="copyright-year">© 2026 Abdi Mire</span>
+    <a href="https://github.com/Mireabdi/mireabdi.github.io" target="_blank" rel="noopener noreferrer">Lähdekoodi GitHubissa</a>
+  </div>
+</footer>
+
+</body>
+</html>

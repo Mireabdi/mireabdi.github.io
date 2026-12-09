@@ -1,0 +1,2 @@
+exclude: [CLAUDE.md, DESIGN.md, PRODUCT.md, mockups]
+include: [.well-known]
