@@ -122,7 +122,7 @@ h2{font-size:20px;margin:22px 0 8px;line-height:1.1}
 </style>
 <div class="opts" role="group" aria-label="Asetukset">
   <button id="mode" aria-pressed="false">Tila: Kortit</button>
-  <button id="dir" aria-pressed="false">Suunta: Somali → Suomi</button>
+  <button id="dir">Suunta: Somali → Suomi</button>
   <button id="shuf" aria-pressed="false">Sekoita</button>
   <button id="onlyNew" aria-pressed="false">Vain harjoiteltavat</button>
 </div>
@@ -443,8 +443,9 @@ const TYPES=["Kaikki","Sanasto","Lauseet","Kielioppi"];
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let known=new Set(store.get("so_known",[]));
-let st={mode:store.get("so_mode","cards")==="type"?"type":"cards",res:new Map(),chk:null,deck:store.get("so_deck","a12"),type:"Kaikki",rev:false,shuf:false,onlyNew:false,i:0,back:false,order:[]};
+let st={mode:store.get("so_mode","cards")==="type"?"type":"cards",res:new Map(),chk:null,dir:"ss",deck:store.get("so_deck","a12"),type:"Kaikki",shuf:false,onlyNew:false,i:0,back:false,order:[]};
 if(!D.find(d=>d.id===st.deck))st.deck=D[0].id;
+{const sd=store.get("so_dir",null);st.dir=["ss","fs","mix"].includes(sd)?sd:(st.mode==="type"?"fs":"ss")}
 const deck=()=>D.find(d=>d.id===st.deck);
 const key=(d,c)=>d.id+"|"+c[0];
 
@@ -470,20 +471,22 @@ function wordMatch(u,cn){const cnt={};u.split(" ").filter(Boolean).forEach(w=>cn
 // </pure>
 
 const typeActive=()=>st.mode==="type"&&deck().id!=="vb";
-const curCard=()=>st.order.length?deck().cards[st.order[st.i]]:null;
-const qa=c=>(deck().type==="Kielioppi"||st.rev)?[c[0],c[1]]:[c[1],c[0]];
+const cur=()=>st.order.length?st.order[st.i]:null;
+const curCard=()=>{const o=cur();return o?deck().cards[o.i]:null};
+// true = suomi näkyy ensin (kysymys c[1]); kielioppipakoissa aina kysymys → vastaus
+const revOf=o=>deck().type==="Kielioppi"?false:(st.dir==="mix"?o.rev:st.dir==="fs");
+const qa=(c,o)=>revOf(o)?[c[1],c[0]]:[c[0],c[1]];
 const done=()=>!!st.chk&&st.chk.res!=="none";
 function focusAns(){if(typeActive()&&st.order.length)$("#ans").focus({preventScroll:true})}
 function resetAns(){st.chk=null;$("#ans").value=""}
 function syncOpts(){
-  const ta=typeActive(),somFirst=ta?st.rev:!st.rev;
   $("#mode").textContent="Tila: "+(st.mode==="type"?"Kirjoita":"Kortit");
   $("#mode").setAttribute("aria-pressed",st.mode==="type");
-  $("#dir").textContent=somFirst?"Suunta: Somali → Suomi":"Suunta: Suomi → Somali"}
+  $("#dir").textContent={ss:"Suunta: Somali → Suomi",fs:"Suunta: Suomi → Somali",mix:"Suunta: Sekaisin"}[st.dir]}
 
 function build(){
-  const d=deck();let idx=d.cards.map((_,i)=>i);
-  if(st.onlyNew)idx=idx.filter(i=>!known.has(key(d,d.cards[i])));
+  const d=deck();let idx=d.cards.map((_,i)=>({i,rev:Math.random()<.5}));
+  if(st.onlyNew)idx=idx.filter(o=>!known.has(key(d,d.cards[o.i])));
   if(st.shuf){for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}}
   st.order=idx;st.i=0;st.back=false;resetAns();render();
 }
@@ -502,13 +505,13 @@ function render(){
   $("#score").hidden=!ta;$("#score").textContent="Oikein "+[...st.res.values()].filter(Boolean).length+" / "+st.res.size;
   $("#chk").textContent=done()?"Seuraava ›":"Tarkista";$("#show").disabled=done();
   if(!st.order.length){card.append(el("div","empty","Kaikki tämän pakan kortit on merkitty osatuiksi. Hienoa! Poista \"Vain harjoiteltavat\" tai valitse toinen pakka."));return}
-  const c=d.cards[st.order[st.i]];
-  if(ta){card.append(el("span","lab",d.type==="Kielioppi"?"Kysymys":(st.rev?"Somali":"Suomi")));
+  const o=st.order[st.i],c=d.cards[o.i],rv=revOf(o);
+  if(ta){card.append(el("span","lab",d.type==="Kielioppi"?"Kysymys":(rv?"Suomi":"Somali")));
     if(known.has(key(d,c)))card.append(el("span","kn","Osattu ✓"));
-    card.append(el("div","fr",qa(c)[0]));renderFb(c,d);return}
+    card.append(el("div","fr",qa(c,o)[0]));renderFb(c,d);return}
   const isGr=d.type==="Kielioppi";
-  const front=isGr?c[0]:(st.rev?c[1]:c[0]),backT=isGr?c[1]:(st.rev?c[0]:c[1]);
-  const fl=isGr?"Kysymys":(st.rev?"Suomi":"Somali"),bl=isGr?"Vastaus":(st.rev?"Somali":"Suomi");
+  const front=isGr?c[0]:(rv?c[1]:c[0]),backT=isGr?c[1]:(rv?c[0]:c[1]);
+  const fl=isGr?"Kysymys":(rv?"Suomi":"Somali"),bl=isGr?"Vastaus":(rv?"Somali":"Suomi");
   card.append(el("span","lab",st.back?bl:fl));
   if(known.has(key(d,c)))card.append(el("span","kn","Osattu ✓"));
   if(!st.back){card.append(el("div","fr",front));card.append(el("span","tap","Napauta kääntääksesi"))}
@@ -537,14 +540,14 @@ function renderFb(c,d){
 function check(){
   const c=curCard();if(!c||done())return;const d=deck(),user=$("#ans").value.trim();
   if(!norm(user)){st.chk={res:"none"};render();return}
-  const j=judge(user,qa(c)[1]);st.chk={res:j.res,best:j.best,all:j.all,u:j.u,user};
+  const j=judge(user,qa(c,cur())[1]);st.chk={res:j.res,best:j.best,all:j.all,u:j.u,user};
   st.res.set(key(d,c),j.res==="ok");
   if(j.res==="ok"){known.add(key(d,c));store.set("so_known",[...known]);renderDecks()}
   render()}
-function reveal(){const c=curCard();if(!c||done())return;const all=cands(qa(c)[1]);st.chk={res:"show",best:all[0],all,u:"",user:""};render()}
+function reveal(){const c=curCard();if(!c||done())return;const all=cands(qa(c,cur())[1]);st.chk={res:"show",best:all[0],all,u:"",user:""};render()}
 function go(n){if(!st.order.length)return;st.i=(st.i+n+st.order.length)%st.order.length;st.back=false;resetAns();render();focusAns()}
 function flip(){if(typeActive())return;st.back=!st.back;render()}
-function mark(k){const d=deck();if(!st.order.length)return;const c=d.cards[st.order[st.i]];
+function mark(k){const d=deck();if(!st.order.length)return;const c=d.cards[st.order[st.i].i];
   if(k)known.add(key(d,c));else known.delete(key(d,c));store.set("so_known",[...known]);
   if(st.onlyNew&&k){st.order.splice(st.i,1);if(st.i>=st.order.length)st.i=0;st.back=false;render()}else go(1)}
 
@@ -563,7 +566,8 @@ $("#decklist").addEventListener("click",e=>{const b=e.target.closest(".deck");if
 $("#card").addEventListener("click",flip);$("#flip").addEventListener("click",flip);
 $("#prev").addEventListener("click",()=>go(-1));$("#next").addEventListener("click",()=>go(1));
 $("#know").addEventListener("click",()=>{mark(true);renderDecks()});$("#again").addEventListener("click",()=>{mark(false);renderDecks()});
-$("#dir").addEventListener("click",e=>{st.rev=!st.rev;e.currentTarget.setAttribute("aria-pressed",st.rev);syncOpts();st.back=false;resetAns();render();focusAns()});
+$("#dir").addEventListener("click",()=>{const was=st.dir;st.dir={ss:"fs",fs:"mix",mix:"ss"}[was];store.set("so_dir",st.dir);syncOpts();
+  if(was==="mix"||st.dir==="mix")build();else{st.back=false;resetAns();render()}focusAns()});
 $("#mode").addEventListener("click",()=>{st.mode=st.mode==="type"?"cards":"type";store.set("so_mode",st.mode);syncOpts();st.back=false;resetAns();render();focusAns()});
 $("#chk").addEventListener("click",()=>{done()?go(1):check()});$("#show").addEventListener("click",()=>{reveal();focusAns()});
 $("#apo").addEventListener("pointerdown",e=>e.preventDefault());
