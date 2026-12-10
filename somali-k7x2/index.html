@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Af Soomaali kertauskortit</title>
+<meta name="claude:search" content="Somalin kielen flashcard-sovellus suomenkielisille opiskelijoille. Valitse teema ja korttityyppi (sanasto, lauseet, kielioppi), käännä kortteja, sekoita ja merkitse osatut. Sininen ja valkoinen kortti-ilme, toimii puhelimella. Muistuttaa Anki- tai Quizlet-kortteja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rauhallinen, opiskelijan oma työkalu
+   IDEA: pino oikeita muistikortteja pöydällä
+   PICTURE: iso käännettävä kortti heti ylhäällä
+   COLOUR/TYPE: Somalian sininen #4189dd, valkoinen, muste #10223a, oranssi korostus; Outfit + Inter
+   LAYOUT: pakkavalinta, kortti, ohjaimet; puhelimella pinossa */
+:root{color-scheme:light dark;--bg:light-dark(#eef4fb,#0b1726);--ink:light-dark(#10223a,#e8eef7);--mut:light-dark(#4f6075,#9fb0c6);--card:light-dark(#fff,#13243a);--blue:#4189dd;--blue2:light-dark(#2d6fbf,#6aa7ee);--acc:#ff7a1a;--line:light-dark(#d5e1ef,#24395a);--ok:light-dark(#127a4a,#4fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fr{font-family:Outfit,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 70px}
+.top h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:700}
+.top p{margin:4px 0 0;opacity:.9;font-size:15px}
+.wrap{max-width:900px;margin:-56px auto 0;padding:0 max(4vw,12px) 40px}
+</style>
+<header class="top"><h1>Af Soomaali – kertauskortit</h1><p>Teemat A1–A13 ja 1B 1–8 · sanastot, lauseet ja kielioppi erikseen</p></header>
+
+<style>
+.stage{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(16,34,58,.15);padding:16px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.meta b{color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}
+.card{width:100%;min-height:260px;border:2px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;position:relative;transition:border-color .15s}
+.card.back{border-color:var(--blue)}
+.card .lab{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mut)}
+.card .kn{position:absolute;top:10px;right:14px;font-size:13px;color:var(--ok);font-weight:600}
+.card .fr{font-size:clamp(22px,5.4vw,34px);line-height:1.2;font-weight:500;overflow-wrap:anywhere}
+.card .ans{font-size:clamp(20px,4.6vw,28px);line-height:1.25;font-family:Outfit,sans-serif;font-weight:700;color:var(--blue2);overflow-wrap:anywhere}
+.card .q{font-size:16px;color:var(--mut);margin-bottom:10px;overflow-wrap:anywhere}
+.card .note{margin-top:14px;font-size:15px;color:var(--mut);max-width:60ch}
+.card .tap{position:absolute;bottom:10px;font-size:13px;color:var(--mut)}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ctl button,.row button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.ctl .pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.row .yes{border-color:var(--ok);color:var(--ok)}
+.empty{padding:40px 10px;text-align:center;color:var(--mut)}
+</style>
+<main class="wrap">
+<section class="stage" aria-live="polite">
+  <div class="meta"><span id="dname"><b>…</b></span><span id="pos"></span></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <button class="card" id="card" aria-label="Käännä kortti"></button>
+  <div class="ctl">
+    <button id="prev">‹ Edellinen</button>
+    <button id="flip" class="pri">Käännä</button>
+    <button id="next">Seuraava ›</button>
+  </div>
+  <div class="row">
+    <button id="again">Harjoittele vielä</button>
+    <button id="know" class="yes">Osaan ✓</button>
+  </div>
+</section>
+
+<style>
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.opts button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:20px;margin:22px 0 8px;line-height:1.1}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.deck{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.deck.on{border:2px solid var(--blue);background:light-dark(#e6f0fc,#16304f)}
+.deck small{display:block;color:var(--mut);font-size:13px}
+.deck .c{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-right:4px;background:var(--line)}
+.foot{margin-top:24px;font-size:14px;color:var(--mut)}
+.foot button{border:0;background:none;color:var(--blue2);text-decoration:underline;padding:0;min-height:44px}
+</style>
+<div class="opts" role="group" aria-label="Asetukset">
+  <button id="dir" aria-pressed="false">Suunta: Somali → Suomi</button>
+  <button id="shuf" aria-pressed="false">Sekoita</button>
+  <button id="onlyNew" aria-pressed="false">Vain harjoiteltavat</button>
+</div>
+<div class="opts" role="group" aria-label="Suodata tyypin mukaan" id="types"></div>
+<div id="decklist"></div>
+<p class="foot">Pikanäppäimet: välilyönti kääntää, nuolet vaihtavat korttia. Osatut kortit muistetaan tässä selaimessa. <button id="reset">Nollaa osatut</button></p>
+</main>
+
+<script>
+{
+const D=[
+// ---------- A-OSA ----------
+{id:"a12",sec:"A-osa",type:"Lauseet",title:"T1–2 Tervehdykset ja vointi",cards:[
+["Magaciisu waa Abdi.","Hänen (m.) nimensä on Abdi.","-kiisu = hänen (m.)"],
+["Magaceedu waa Lotta.","Hänen (f.) nimensä on Lotta.","-keedu = hänen (f.)"],
+["Mahadsanid","Kiitos"],
+["Soo dhowow","Tervetuloa"],
+["Iga raalli noqo","Anteeksi"],
+["Adigaa mudan!","Ei kestä! / Sinä ansaitset sen!"],
+["Iska warran?","Mitä kuuluu?"],
+["Waan fiicanahay.","Voin hyvin."],
+["Iska caadi.","Ihan ok / tavallisesti."],
+["Xaaladdu ma fiicna.","Tilanne ei ole hyvä."],
+["Waan daallanahay.","Olen väsynyt."]]},
+{id:"a34",sec:"A-osa",type:"Lauseet",title:"T3–4 Maa, kieli, asuinpaikka",cards:[
+["Waddankee baad u dhalatay?","Missä maassa synnyit?"],
+["Finland ayaan u dhashay oo finish ayaan ahay.","Synnyin Suomessa ja olen suomalainen."],
+["Afkee baad ku hadashaa?","Mitä kieltä puhut?"],
+["Af finish ayaan ku hadlaa.","Puhun suomea."],
+["Peter Ingriis ayuu u dhashay oo af ingriis ayuu ku hadlaa.","Peter syntyi Englannissa ja puhuu englantia.","ayuu = hän (m.)"],
+["Sandra Iswiidhan ayay u dhalatay oo af iswiidhish ayay ku hadashaa.","Sandra syntyi Ruotsissa ja puhuu ruotsia.","ayay = hän (f.), verbiin tulee -t-: dhalatay, hadashaa"],
+["Xaggee deggantahay?","Missä asut?"],
+["Helsinki ayaan degganahay.","Asun Helsingissä."],
+["Telefoonkaagu waa maxay?","Mikä sinun puhelinnumerosi on?","-kaagu = sinun"],
+["Ciwaankaagu waa maxay?","Mikä sinun osoitteesi on?"],
+["Ciwaankaygu waa Rauhankatu 6.","Osoitteeni on Rauhankatu 6.","-kaygu = minun"],
+["Abdi telefoonkiisu waa …","Abdin puhelinnumero on …","-kiisu = hänen (m.)"],
+["Sahra telefoonkeedu waa …","Sahran puhelinnumero on …","-keedu = hänen (f.)"]]},
+{id:"a56",sec:"A-osa",type:"Lauseet",title:"T5–6 Kaupassa",cards:[
+["Tufaaxu waa immisa?","Paljonko omena maksaa?"],
+["Hal kafee ah","Yksi kahvi"],
+["Yuuro","Euro"],
+["Tufaaxu halkee buu yaallaa?","Missä omena on?","maskuliini → yaallaa"],
+["Halkaas ayuu yaallaa, shelefka nambar laba.","Se on tuolla, hyllyllä numero kaksi."],
+["Farmaajadu halkee ayay taallaa?","Missä juusto on?","feminiini → taallaa"],
+["Halkaas ayay taallaa, shelefka nambar saddex.","Se on tuolla, hyllyllä numero kolme."],
+["Caanuhu halkee bay yaallaan?","Missä maito on?","caano on monikko → yaallaan"],
+["Caanuhu halkaas bay yaallaan.","Maito on tuolla."],
+["Mikko moos ayuu soo iibsaday.","Mikko osti banaanin.","h. m. → -ay"],
+["Frida rooti ayay soo iibsatay.","Frida osti leipää.","h. f. → -tay"]]},
+{id:"a7",sec:"A-osa",type:"Lauseet",title:"T7 Vaatteet ja ostaminen",cards:[
+["Karolina maxay xirantahay?","Mitä Karolinalla on päällä?"],
+["Karolina shaati madow ah ayay xirantahay.","Karolinalla on päällä musta paita."],
+["Kalle muxuu xiranyahay?","Mitä Kallella on päällä?"],
+["Kalle koofiyad guduud ah ayuu xiranyahay.","Kallella on punainen pipo."],
+["Kani waa shaati madow ah.","Tämä on musta paita.","kani = tämä (m.)"],
+["Tani waa jaakad buluug ah.","Tämä on sininen takki.","tani = tämä (f.)"],
+["Kuwani waa kabo guduud ah.","Nämä ovat punaiset kengät.","kuwani = nämä"],
+["Surwaal guduud ah ma haysaan?","Onko teillä punaisia housuja?"],
+["Waa kan / tan / kuwan.","Tässä (m. / f. / monikko)."],
+["Qaali miyaa?","Onko se kallis?"],
+["Waa raqiis.","Se on halpa."],
+["Waan qaadanayaa.","Otan sen."]]},
+{id:"a8",sec:"A-osa",type:"Lauseet",title:"T8 Suunnat",cards:[
+["Dukaanku waa xaggee?","Missä kauppa on?"],
+["Midig u leexo.","Käänny oikealle."],
+["Bidig u leexo.","Käänny vasemmalle."],
+["Toos u soco!","Kulje suoraan!"],
+["Halkaas","Tuolla"],
+["Halkan dhow","Tässä lähellä"]]},
+{id:"num",sec:"A-osa",type:"Sanasto",title:"T8 Numerot",cards:[
+["Eber","0"],["Kow","1"],["Laba","2"],["Saddex","3"],["Afar","4"],["Shan","5"],["Lix","6"],["Toddoba","7"],["Siddeed","8"],["Sagaal","9"],["Toban","10"],["Labaatan","20"],["Soddon","30"],["Afartan","40"],["Konton","50"],["Lixdan","60"],["Toddobaatan","70"],["Siddeetan","80"],["Sagaashan","90"],["Boqol","100"]]},
+{id:"a913",sec:"A-osa",type:"Lauseet",title:"T9–11 Aika, arki, liikkuminen",cards:[
+["Maanta waa maalintee?","Mikä päivä tänään on?"],
+["Waa immisadii?","Paljonko kello on?"],
+["Berri ma is aragnaa?","Nähdäänkö huomenna?"],
+["Meeqa saac?","Mihin aikaan?"],
+["Ma awoodo.","En pysty / en voi."],
+["Talaadada ka warran?","Miten olisi tiistaina?","Talaado = tiistai"],
+["Maxaad samaysaa?","Mitä sinä (yleensä) teet?"],
+["Maxaad cuntaa?","Mitä (yleensä) syöt?"],
+["Maxaad cabtaa?","Mitä (yleensä) juot?"],
+["Ka dib","Sitten / jälkeen"],
+["Xaggee baad aadaysaa?","Mihin olet menossa?"],
+["Guriga ayaan aadayaa.","Menen kotiin."],
+["Maxaad ku aadaysaa?","Millä menet?"],
+["Lug baan ku aadayaa.","Menen kävellen.","lug = jalka"]]},
+{id:"a1213",sec:"A-osa",type:"Lauseet",title:"T12–13 Perhe ja tykkääminen",cards:[
+["Tani waa boorsadayda.","Tämä on minun laukkuni."],
+["Waalid ayaan leeyahay.","Minulla on vanhemmat."],
+["… ma haysataa? / … ma leedahay?","Onko sinulla …?"],
+["… ma lihi / … ma haysto","Minulla ei ole …"],
+["Kani waa ninkayga.","Tämä on mieheni.","-kayga = minun (m. sana)"],
+["Tani waa xaaskayga.","Tämä on vaimoni."],
+["Tani waa gabartayda.","Tämä on tyttäreni.","-tayda = minun (f. sana)"],
+["Xaas ma leedahay?","Onko sinulla vaimo / tyttöystävä?"],
+["Haa, xaas iyo hal wiil ayaan leeyahay.","Kyllä, minulla on vaimo ja yksi poika."],
+["Maxaad ka heshaa?","Mistä sinä tykkäät?"],
+["… ma ka heshaa?","Tykkäätkö sinä …?"],
+["Muusigga ayaan ka helaa.","Tykkään musiikista."],
+["Sawnada kama helo.","En tykkää saunasta.","kama = ka + ma (kielto)"]]},
+{id:"voc",sec:"A-osa",type:"Sanasto",title:"Perussanasto ja suku",cards:[
+["Yaanyo","Tomaatti","f. · yaanyada · subj. yaanyadu"],
+["Moos","Banaani","m. · mooska · subj. moosku"],
+["Tufaax","Omena","m. · tufaaxa · subj. tufaaxu"],
+["Ukun","Kananmuna","f. · ukunta · subj. ukuntu"],
+["Kafee","Kahvi","m. · kafeega · subj. kafeegu"],
+["Shaah","Tee","m. · shaaha · subj. shaahu"],
+["Saambuus","Sambusa","m. · saambuuska"],
+["Bajiye","Falafel","m. · bajiyaha"],
+["Biyo","Vesi","m. · biyaha · subj. biyuhu"],
+["Caano","Maito","m. · caanaha · subj. caanuhu"],
+["Rooti","Leipä","m. · rootiga · subj. rootigu"],
+["Farmaajo","Juusto","f. · farmaajada · subj. farmaajadu"],
+["Jiis","Juusto","m. · jiiska"],
+["Shaati","Paita","m. · shaatiga"],
+["Surwaal","Housut","m. · surwaalka"],
+["Jaakad","Takki","f. · jaakadda"],
+["Koofiyad","Pipo","f. · koofiyadda"],
+["Kabo","Kengät","m. · kabaha · subj. kabuhu"],
+["Guduud","Punainen","m. · guduudka"],
+["Buluug","Sininen","m. · buluugga"],
+["Cagaar","Vihreä","m. · cagaarka"],
+["Jaalle","Keltainen","m. · jaallaha"],
+["Madow","Musta","m. · madowga"],
+["Caddaan","Valkoinen","m. · caddaanka"],
+["Dukaan","Kauppa","m. · dukaanka"],
+["Farmashiye","Apteekki","m. · farmashiyaha"],
+["Boosto","Posti","f. · boostada"],
+["Maxaddo","Pysäkki","f. · maxaddada"],
+["Musqul","Vessa","f. · musqusha"],
+["Isbitaal","Sairaala","m. · isbitaalka"],
+["Iskuul","Koulu","m. · iskuulka"],
+["Bangi","Pankki","m. · bangiga"],
+["Kursi","Tuoli","m. · kursiga"],
+["Buug","Kirja","m. · buugga"],
+["Dariishad","Ikkuna","f. · dariishadda"],
+["Bisad","Kissa","f. · bisadda"]]},
+// ---------- 1B ----------
+{id:"b1",sec:"1B",type:"Lauseet",title:"T1 Mitä teit? (menneisyys)",cards:[
+["Adigu maxaad samaysay?","Mitä sinä teit?"],
+["Hadda biidso ayaan cunayaa.","Nyt syön pizzaa.","preesens progressiivinen"],
+["Shalay biidso ayaan cunay.","Eilen söin pizzaa.","imperfekti"],
+["Wiikendhigii maxaad samaysay?","Mitä teit viikonloppuna?"],
+["Xaggee baad joogtay?","Missä olit?"],
+["Xaggee baad tagtay?","Missä kävit?"]]},
+{id:"b4v",sec:"1B",type:"Sanasto",title:"T4 Ruoanlaitto – sanasto",cards:[
+["basal (-sha)","sipuli"],["saliid (-da)","ruokaöljy"],["basbaas","chili"],["xabbo","kappale"],["xirmo","nippu"],["hilib (-ka)","liha"],["bariis","riisi"],
+["digsi (-ga)","kattila"],["shub","kaada"],
+["doonid / doono","haluta"],["sii","anna"],["jarjar","pilko"],["qas","sekoita"],["ku dar","lisää"],["shiil","paista"]]},
+{id:"b4s",sec:"1B",type:"Lauseet",title:"T4 Ruoanlaitto – lauseet",cards:[
+["Waxaan rabaa hal kiilo oo bariis ah.","Haluan kilon riisiä.","määrä + oo + ainesana + ah"],
+["Waxaan rabaa saddex litir oo caano ah.","Haluan kolme litraa maitoa."],
+["Afar xabbo oo yaanyo i sii.","Anna minulle neljä tomaattia."],
+["Waxaan doonayaa laba xirmo oo basbaas ah.","Haluan kaksi nippua chiliä."],
+["Marka hore","Ensin"],["Ka dib","Sitten"],["Ugu dambayn","Viimeiseksi"]]},
+{id:"b5v",sec:"1B",type:"Sanasto",title:"T5 Sää ja vaatteet – sanasto",cards:[
+["qorrax (-da)","aurinko","mon. qorraxyo"],["roob (-ka)","sade","mon. rooba"],["baraf (-ka)","lumi"],["dabayl (-sha)","tuuli","mon. dabaylo"],["qabow (-ga)","kylmyys, kylmä"],["kulayl (-ka)","kuumuus, helle"],["cimilo","sää","cimiladu = sää (subjekti)"],["diirran","lämmin"],
+["jaakad (-da)","takki","mon. jaakado"],["koofiyad (-da)","pipo, hattu","mon. koofiyado"],["gacmagashi","käsineet"],["dallad (-da)","sateenvarjo","mon. dallado"],["iskaaf (-ka)","kaulaliina","mon. iskaafyo"],["kabo (-ha)","kengät"],
+["xagaa","kesä"],["gu","kevät"],["dayr","syksy"],["jiilaal","talvi"],["xilliyada sannadka","vuodenajat"],["bannaanka","ulkona"]]},
+{id:"b5s",sec:"1B",type:"Lauseet",title:"T5 Sää – lauseet",cards:[
+["Xilliyada sannadka, kee baad jeceshahay?","Mikä vuodenaika on lempparisi?"],
+["Waxaan jeclahay xagaaga.","Pidän kesästä."],
+["Gugii cimiladu way diirrantahay.","Keväällä sää on lämmin."],
+["Dayrtii roob ayaa da'a.","Syksyllä sataa vettä."],
+["Jiilaalkii waa qabow oo baraf ayaa da'a.","Talvella on kylmä ja sataa lunta."],
+["Qorrax baa jirta.","Aurinko paistaa.","jir = olla olemassa"],
+["Dabayl baa dhacaysa.","Tuulee.","dhac = pudota, tuulla"],
+["Roob baa da'aya.","Sataa vettä.","da' = sataa"],
+["Baraf baa da'aya.","Sataa lunta."],
+["Maanta way qabowdahay.","Tänään on kylmä.","maanta on f. → -tahay"],
+["Maanta way kulushahay.","Tänään on kuuma."],
+["Cimiladu sidee tahay maanta?","Millainen sää on tänään?"],
+["Bannaanka qabow miyaa?","Onko ulkona kylmä?"],
+["Maanta maxaad xirantahay?","Mitä sinulla on tänään päällä?"],
+["Waxaan xiranahay jaakad diirran.","Minulla on päällä lämmin takki."],
+["Dharkee ku habboon?","Mitkä vaatteet sopivat?"],
+["Maanta roob baa da'aya, marka waa inaad jaakad xiratid.","Tänään sataa, joten sinun täytyy pitää takkia.","marka = joten, waa inaad = sinun täytyy"],
+["Jiilaalkii waa qabow daran, marka waxaan xirannaa koofiyad.","Talvella on todella kylmä, joten pidämme pipoa."],
+["Xagaagii cimiladu way diirrantahay, marka waxaan xiranahay shaati.","Kesällä sää on lämmin, joten pidän paitaa."],
+["Dallad qaado, waayo roob baa da'aya.","Ota sateenvarjo, koska sataa.","waayo = koska"]]},
+{id:"mon",sec:"Kielioppi",type:"Kielioppi",title:"Monikko",cards:[
+["sheeko (tarina) → monikko?","sheekooyin","f. -o-loppuiset: +ooyin, määr. -ooyinka"],
+["sariir (sänky) → monikko?","sariiro","muut f.: +o, määr. -aha"],
+["bare (opettaja) → monikko?","barayaal","m. -e-loppuiset: -ayaal, määr. -ayaasha"],
+["miis (tuoli) → monikko?","miisas","lyhyt m.: kahdenna viimeinen konsonantti + a"],
+["magac (nimi) → monikko?","magacyo","yleisin m.: -o / -yo, määr. -ada"],
+["saaxiib (ystävä) → monikko?","saaxiibbo","konsonantin kahdennus + o"],
+["jaakad → monikko?","jaakado"],
+["dabayl → monikko?","dabaylo"],
+["il (silmä) → monikko?","indho","epäsäännöllinen"],
+["ilig (hammas) → monikko?","ilko"],
+["gacan (käsi) → monikko?","gacmo"],
+["jilib (polvi) → monikko?","jilbo"],
+["dheg (korva) → monikko?","dhego"],
+["dhabar (selkä) → monikko?","dhabarro"]]},
+{id:"b6v",sec:"1B",type:"Sanasto",title:"T6 Keho ja sairaudet – sanasto",cards:[
+["madax (-a)","pää"],["il (-sha)","silmä","mon. indho"],["san (-ka)","nenä"],["dheg (-ta)","korva","mon. dhego"],["ilig (-ga)","hammas","mon. ilko"],["dhuun (-ta)","kurkku"],["qoor (-ta)","kaula"],["calool (-sha)","vatsa"],["laab (-ta)","rintakehä"],["dhabar (-ka)","selkä"],["gacan (-ta)","käsi","mon. gacmo"],["lug (-ta)","jalka","mon. lugo"],["jilib (-ka)","polvi","mon. jilbo"],
+["hargab / duray","flunssa"],["qandho / xummad","kuume"],["qufac (-a)","yskä"],["daal (-ka)","väsymys"],["xanuun","kipu"]]},
+{id:"b6s",sec:"1B",type:"Lauseet",title:"T6 Oireet – lauseet",cards:[
+["Xaggee ku xanuunaysa?","Mihin kohtaan sinua sattuu?"],
+["Madaxa ayaa i xanuunaya.","Päätäni särkee.","madax on m. → xanuunaya"],
+["Caloosha ayaa i xanuunaysa.","Vatsaani sattuu.","calool on f. → xanuunaysa"],
+["Maxaa ku haya?","Mikä sinulla on?"],
+["Maxaa kugu dhacay?","Mitä sinulle on tapahtunut?","ku + ku = kugu"],
+["Sidee dareemaysaa?","Miltä sinusta tuntuu?"],
+["Ma fiicni.","En voi hyvin."],
+["Waan xanuunsanahay.","Olen sairas.","waad -tahay, wuu -yahay, way -tahay"],
+["Waan jirranahay.","Olen sairas."],
+["Hargab baan qabaa.","Minulla on flunssa."],
+["Hargab baa i haya.","Minulla on flunssa.","i = minua"],
+["Qandho ayaa i haysa.","Minulla on kuumetta.","qandho f. → haysa"],
+["Hargab ayaad leedahay.","Sinulla on flunssa."],
+["Waa inaad shaah cabto, waayo dhuunta ayaa ku xanuunaysa.","Sinun täytyy juoda teetä, koska kurkkuasi särkee."],
+["Guriga joog oo naso, waayo qandho ayaa ku haysa.","Pysy kotona ja lepää, koska sinulla on kuumetta."],
+["Shaah kulul oo malab leh cab.","Juo kuumaa teetä, jossa on hunajaa."],
+["Dhakhtarka ilkaha aad, waayo ilig ayaa ku xanuunaya.","Mene hammaslääkäriin, koska hammastasi särkee."],
+["Caawa goor hore seexo, waayo aad baad u daallantahay.","Mene tänä iltana ajoissa nukkumaan, koska olet todella väsynyt."]]},
+{id:"b7v",sec:"1B",type:"Sanasto",title:"T7 Terveyskeskus – sanasto",cards:[
+["xarunta caafimaadka","terveyskeskus"],["dhakhtar (-ka)","lääkäri (m.)"],["dhakhtarad (-da)","lääkäri (f.)"],["kalkaaliye (-ha)","sairaanhoitaja (m.)"],["kalkaaliso (-da)","sairaanhoitaja (f.)"],["bukaan (-ka)","potilas"],["ballan (-ta)","aika, ajanvaraus"],["calaamad xanuun","oire"],["warqad daawo","resepti"],["daawo (-da)","lääke"],["kiniini (-ga)","tabletti"],["sharoobo (-da)","nestemäinen lääke"],["faashad (-da)","side"],
+["subixii","aamulla"],["duhurkii","keskipäivällä"],["fiidkii","illalla"],["xalay","viime yönä"],["maalintii saddex jeer","kolme kertaa päivässä"],["cuntada ka hor","ennen ruokaa"],["cuntada ka dib","ruoan jälkeen"],["saddex maalmood ka hor","kolme päivää sitten"],["hal toddobaad ka hor","viikko sitten"],["maalin kasta","joka päivä"]]},
+{id:"b7s",sec:"1B",type:"Lauseet",title:"T7 Lääkärissä – lauseet ja käskyt",cards:[
+["Waxaan rabaa inaan ballan dhakhtar qabsado.","Haluan varata ajan lääkärille."],
+["Ballan baan leeyahay.","Minulla on ajanvaraus."],
+["Sidee daawada loo qaataa?","Miten lääkettä otetaan?"],
+["Sidan ayaa daawada loo qaataa.","Näin lääke otetaan."],
+["Fiidkii cuntada ka hor laba kiniin qaado.","Illalla ennen ruokaa ota kaksi tablettia."],
+["Goorma ayuu bilowday?","Milloin se alkoi?"],
+["Xalay ayuu bilowday.","Se alkoi viime yönä."],
+["Hal toddobaad ka hor ayuu bilowday.","Se alkoi viikko sitten."],
+["Laba maalmood ka hor ayuu bilowday.","Se alkoi kaksi päivää sitten."],
+["Daawada qaado!","Ota lääke!","yksikkö = verbin perusmuoto"],
+["Qaata daawada!","Ottakaa lääke!","monikko: -a / -da / -ta"],
+["Ha shaqayn maanta!","Älä tee töitä tänään!","Ha + kanta + -in"],
+["Ha shaqaynina maanta!","Älkää tehkö töitä tänään!"],
+["Ha u bixin bannaanka!","Älä mene ulos!"],
+["Ha u bixina bannaanka!","Älkää menkö ulos!"],
+["Tag ama joog!","Mene tai jää!","ama = tai (väite / käsky)"],
+["Shaah mise kafee?","Teetä vai kahvia?","mise = vai (kysymys)"],
+["Ma magaalo baad ku dhalatay mise miyi?","Synnyitkö kaupungissa vai maaseudulla?"],
+["Jiilaalkii waan shaqeeyaa, xagaagiina fasax baan ahay.","Talvella teen töitä, ja kesällä olen lomalla.","-na = ja (vertailu)"]]},
+{id:"b8v",sec:"1B",type:"Sanasto",title:"T8 Vapaa-aika – sanasto",cards:[
+["dabbaal (-sha)","uinti"],["orod (-ka)","juoksu"],["jimicsi (-ga)","kuntoilu"],["keyn / duur","metsä"],["beerta nasashada","puisto"],["haro (-da)","järvi"],["xeeb (-ta)","ranta"],["matxaf (-ka)","museo"],["tiyaatar (-ka)","teatteri"],["shaneemo (-da)","elokuvateatteri"],["bandhig faneed","konsertti"],["bandhig farshaxan","taidenäyttely"],["sawirid (-da)","piirtäminen"],["rinjiyeyn (-ta)","maalaaminen"],["tijaabin (-ta)","kokeileminen"],["hoolka dabbaasha","uimahalli"],
+["aad","mene"],["tijaabi","kokeile"],["jimicso","kuntoile"],["booqo","vieraile"],["soo jeedi","ehdota"],["dabbaalo","ui"],["orod","juokse"]]},
+{id:"b8s",sec:"1B",type:"Lauseet",title:"T8 Tykkääminen ja ehdotukset",cards:[
+["Af soomaaliga waan ka helaa.","Tykkään somalin kielestä."],
+["Rootiga waad ka heshaa.","Tykkäät leivästä."],
+["Safarka wuu ka helaa.","Hän (m.) tykkää matkustamisesta."],
+["Sawirrada way ka heshaa.","Hän (f.) tykkää kuvista."],
+["Xisadda waan ka helnaa.","Tykkäämme tunnista."],
+["Xagaaga ma ka heshaan?","Tykkäättekö kesästä?"],
+["Jaamacadda way ka helaan.","He tykkäävät yliopistosta."],
+["Bey'adda ma ka heshaa? – Haa, aad baan uga helaa!","Tykkäätkö luonnosta? – Kyllä, pidän kovasti!","aad vaatii u:n: u + ka = uga"],
+["Hooyaday waan jeclahay.","Rakastan äitiäni."],
+["Cuntokarinta waad jeceshahay.","Rakastat ruoanlaittoa."],
+["Keegga wuu jecelyahay.","Hän (m.) rakastaa kakkua."],
+["Shaaha way jeceshahay.","Hän (f.) rakastaa teetä."],
+["Buugaagta waan jecelnahay.","Rakastamme kirjoja."],
+["Shaaha ma jeceshihiin?","Rakastatteko teetä?"],
+["Macallinka way jecelyihiin.","He rakastavat opettajaa."],
+["Ma aadnaa beerta nasashada?","Mennäänkö puistoon?"],
+["Ma wada ciyaarnaa kubbadda cagta?","Pelataanko jalkapalloa yhdessä?"],
+["Aan aadno!","Mennään!"],
+["Aan tijaabinno!","Kokeillaan!"],
+["Ma rabtaa inaad i raacdo?","Haluatko tulla mukaani?"],
+["Ma rabtaa inaan dabbaal aadno?","Haluatko, että menemme uimaan?"],
+["Ma jeclaan lahayd inaad matxafka booqato?","Haluaisitko käydä museossa?"],
+["Galabta ma aadnaa hoolka dabbaasha?","Menemmekö iltapäivällä uimahalliin?"],
+["Haa, waa fikrad fiican! Aan wada aadno!","Kyllä, hyvä idea! Mennään yhdessä!"],
+["Caawa ma rabtaa inaan shaneemo aadno?","Haluatko, että menemme tänä iltana elokuviin?"],
+["Waan ka xumahay, caawa wakhti ma haysto.","Olen pahoillani, tänä iltana minulla ei ole aikaa."],
+["Laakiin berri ma kugu habboon tahay?","Mutta sopiiko huominen sinulle?"]]},
+// ---------- KIELIOPPI ----------
+{id:"gr",sec:"Kielioppi",type:"Kielioppi",title:"Suku, artikkelit ja pikkusanat",cards:[
+["Maskuliinin määräinen muoto?","-ka (-ga, -ha, -a)","esim. mooska, kafeega"],
+["Maskuliini subjektina?","-ku (-gu, -hu, -u)","esim. moosku, rootigu"],
+["Feminiinin määräinen muoto?","-ta (-da, -dha, -sha)","esim. ukunta, yaanyada"],
+["Feminiini subjektina?","-tu (-du, -dhu, -shu)","esim. ukuntu, farmaajadu"],
+["baa / ayaa","fokuspartikkeli","korostaa edellä olevaa sanaa"],
+["waan / waad / wuu / way","minä / sinä / hän m. / hän f.","waan myös = me"],
+["-kayga / -tayda","minun (m. / f. sana)"],
+["-kaaga / -taada","sinun (m. / f. sana)"],
+["-kiisa / -keeda","hänen (m.) / hänen (f.)"],
+["kani / tani / kuwani","tämä (m.) / tämä (f.) / nämä"],
+["U · KU · KA · LA","johonkin · jossakin / käyttäen · jostakin · kanssa"],
+["iyo / oo","ja"],
+["laakiin","mutta"],
+["ama","tai (väite / käsky)"],
+["mise","vai (kysymys)"],
+["-na","ja (vertailussa)"],
+["marka","joten"],
+["waayo","koska"],
+["waa inaad + verbi","sinun täytyy …","verbi kielteisen yleispreesensin muodossa: cabto, xiratid"]]},
+{id:"vb",sec:"Kielioppi",type:"Kielioppi",title:"Verbien päätteet",cards:[
+["Yleispreesens, tyyppi 1","-aa, -taa, -aa, -taa, -naa, -taan, -aan","minä, sinä, hän m., hän f., me, te, he"],
+["Yleispreesens, tyyppi 1 – kielteinen","-o, -to/-tid, -o, -to, -no, -taan, -aan","minä, sinä, hän m., hän f., me, te, he"],
+["Yleispreesens, tyyppi 2","-yaa, -saa, -yaa, -saa, -naa, -saan, -yaan","minä, sinä, hän m., hän f., me, te, he"],
+["Yleispreesens, tyyppi 2 – kielteinen","-yo, -ysid, -yo, -yso, -yno, -ysaan, -yaan","minä, sinä, hän m., hän f., me, te, he"],
+["Yleispreesens, tyyppi 3","-taa, -sataa, -taa, -sataa, -annaa, -sataan, -taan","o → a, paitsi minä, hän m. ja he"],
+["Yleispreesens, tyyppi 3 – kielteinen","-o, -atid, -o, -sato, -anno, -sataan, -taan","minä, sinä, hän m., hän f., me, te, he"],
+["Progressiivi, tyyppi 1","-ayaa, -aysaa, -ayaa, -aysaa, -aynaa, -aysaan, -ayaan","minä, sinä, hän m., hän f., me, te, he"],
+["Progressiivi, tyyppi 1 – kielteinen","-ayo, -aysid, -ayo, -ayso, -ayno, -aysaan, -ayaan","minä, sinä, hän m., hän f., me, te, he"],
+["Progressiivi, tyyppi 2","-nayaa, -naysaa, -nayaa, -naysaa, -naynaa, -naysaan, -nayaan","minä, sinä, hän m., hän f., me, te, he"],
+["Progressiivi, tyyppi 2 – kielteinen","-nayo, -naysid, -nayo, -nayso, -nayno, -naysaan, -nayaan","minä, sinä, hän m., hän f., me, te, he"],
+["Progressiivi, tyyppi 3","-anayaa, -anaysaa, -anayaa, -anaysaa, -anaynaa, -anaysaan, -anayaan","o → a"],
+["Progressiivi, tyyppi 3 – kielteinen","-anayo, -anaysid, -anayo, -anayso, -anayno, -anaysaan, -anayaan","minä, sinä, hän m., hän f., me, te, he"],
+["Imperfekti, tyyppi 1","-ay, -tay, -ay, -tay, -nay, -teen, -een","minä, sinä, hän m., hän f., me, te, he"],
+["Imperfekti, tyyppi 1 – kielteinen","-in kaikissa persoonissa","esim. ma cunin = en syönyt"],
+["Imperfekti, tyyppi 2","-yay, -say, -yay, -say, -nnay, -seen, -yeen","e-loppuisissa y ennen s:ää"],
+["Imperfekti, tyyppi 2 – kielteinen","-in(in) kaikissa persoonissa"],
+["Imperfekti, tyyppi 3","-tay, -satay, -tay, -satay, -annay, -sateen, -teen","o → a, paitsi minä, hän m. ja he"],
+["Imperfekti, tyyppi 3 – kielteinen","-an(in) kaikissa persoonissa"],
+["Käsky: yksikkö / monikko","perusmuoto / + -a, -da, -ta","Qaado! → Qaata!"],
+["Kielteinen käsky","Ha + kanta + -in (mon. -ina)","Ha shaqayn! → Ha shaqaynina!"]]}
+];
+
+const TYPES=["Kaikki","Sanasto","Lauseet","Kielioppi"];
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let known=new Set(store.get("so_known",[]));
+let st={deck:store.get("so_deck","a12"),type:"Kaikki",rev:false,shuf:false,onlyNew:false,i:0,back:false,order:[]};
+if(!D.find(d=>d.id===st.deck))st.deck=D[0].id;
+const deck=()=>D.find(d=>d.id===st.deck);
+const key=(d,c)=>d.id+"|"+c[0];
+
+function build(){
+  const d=deck();let idx=d.cards.map((_,i)=>i);
+  if(st.onlyNew)idx=idx.filter(i=>!known.has(key(d,d.cards[i])));
+  if(st.shuf){for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}}
+  st.order=idx;st.i=0;st.back=false;render();
+}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function render(){
+  const d=deck(),card=$("#card");card.innerHTML="";
+  const nk=d.cards.filter(c=>known.has(key(d,c))).length;
+  $("#dname").innerHTML="";const b=el("b",null,d.title);$("#dname").append(b,document.createTextNode(" · "+d.type));
+  $("#pos").textContent=st.order.length?`${st.i+1} / ${st.order.length} · osattu ${nk}/${d.cards.length}`:`osattu ${nk}/${d.cards.length}`;
+  $("#pbar").style.width=(st.order.length?((st.i+1)/st.order.length*100):100)+"%";
+  card.classList.toggle("back",st.back);
+  if(!st.order.length){card.append(el("div","empty","Kaikki tämän pakan kortit on merkitty osatuiksi. Hienoa! Poista \"Vain harjoiteltavat\" tai valitse toinen pakka."));return}
+  const c=d.cards[st.order[st.i]];
+  const isGr=d.type==="Kielioppi";
+  const front=isGr?c[0]:(st.rev?c[1]:c[0]),backT=isGr?c[1]:(st.rev?c[0]:c[1]);
+  const fl=isGr?"Kysymys":(st.rev?"Suomi":"Somali"),bl=isGr?"Vastaus":(st.rev?"Somali":"Suomi");
+  card.append(el("span","lab",st.back?bl:fl));
+  if(known.has(key(d,c)))card.append(el("span","kn","Osattu ✓"));
+  if(!st.back){card.append(el("div","fr",front));card.append(el("span","tap","Napauta kääntääksesi"))}
+  else{card.append(el("div","q",front));card.append(el("div","ans",backT));if(c[2])card.append(el("div","note",c[2]))}
+}
+function go(n){if(!st.order.length)return;st.i=(st.i+n+st.order.length)%st.order.length;st.back=false;render()}
+function flip(){st.back=!st.back;render()}
+function mark(k){const d=deck();if(!st.order.length)return;const c=d.cards[st.order[st.i]];
+  if(k)known.add(key(d,c));else known.delete(key(d,c));store.set("so_known",[...known]);
+  if(st.onlyNew&&k){st.order.splice(st.i,1);if(st.i>=st.order.length)st.i=0;st.back=false;render()}else go(1)}
+
+function renderDecks(){
+  $("#types").innerHTML=TYPES.map(t=>`<button data-t="${t}" aria-pressed="${t===st.type}">${t}</button>`).join("");
+  const secs=["A-osa","1B","Kielioppi"];let h="";
+  for(const s of secs){const ds=D.filter(d=>d.sec===s&&(st.type==="Kaikki"||d.type===st.type));if(!ds.length)continue;
+    h+=`<h2>${s==="A-osa"?"A-osa (teemat 1–13)":s==="1B"?"1B (teemat 1–8)":"Kielioppi"}</h2><div class="decks">`;
+    h+=ds.map(d=>{const nk=d.cards.filter(c=>known.has(key(d,c))).length;
+      return `<button class="deck${d.id===st.deck?" on":""}" data-d="${d.id}"><span>${d.title}<small><span class="tag">${d.type}</span></small></span><span class="c">${nk}/${d.cards.length}</span></button>`}).join("");
+    h+="</div>"}
+  $("#decklist").innerHTML=h;
+}
+$("#types").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.type=b.dataset.t;renderDecks()});
+$("#decklist").addEventListener("click",e=>{const b=e.target.closest(".deck");if(!b)return;st.deck=b.dataset.d;store.set("so_deck",st.deck);build();renderDecks();$(".stage").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#card").addEventListener("click",flip);$("#flip").addEventListener("click",flip);
+$("#prev").addEventListener("click",()=>go(-1));$("#next").addEventListener("click",()=>go(1));
+$("#know").addEventListener("click",()=>{mark(true);renderDecks()});$("#again").addEventListener("click",()=>{mark(false);renderDecks()});
+$("#dir").addEventListener("click",e=>{st.rev=!st.rev;e.currentTarget.setAttribute("aria-pressed",st.rev);e.currentTarget.textContent=st.rev?"Suunta: Suomi → Somali":"Suunta: Somali → Suomi";st.back=false;render()});
+$("#shuf").addEventListener("click",e=>{st.shuf=!st.shuf;e.currentTarget.setAttribute("aria-pressed",st.shuf);build()});
+$("#onlyNew").addEventListener("click",e=>{st.onlyNew=!st.onlyNew;e.currentTarget.setAttribute("aria-pressed",st.onlyNew);build()});
+$("#reset").addEventListener("click",()=>{known=new Set();store.set("so_known",[]);build();renderDecks()});
+document.addEventListener("keydown",e=>{if(e.target.closest("button")&&e.key===" "&&e.target.id!=="card"){}
+  if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+build();renderDecks();
+}
+</script>
+</body>
+</html>
