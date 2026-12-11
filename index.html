@@ -22,12 +22,12 @@
 <a class="skip" href="#main-content">Siirry sisältöön</a>
 <header class="site-header">
   <nav class="wrap" aria-label="Päävalikko">
-    <a class="logo" href="index.html">Abdi Mire</a>
+    <a class="logo" href="/">Abdi Mire</a>
     <ul class="nav-links">
-        <li><a href="projects.html">Projektit</a></li>
-        <li><a href="claude-code.html">Claude Code</a></li>
-        <li><a href="about.html">Minusta</a></li>
-        <li><a href="resume.html">Ansioluettelo</a></li>
+        <li><a href="/projects">Projektit</a></li>
+        <li><a href="/claude-code">Claude Code</a></li>
+        <li><a href="/about">Minusta</a></li>
+        <li><a href="/resume">Ansioluettelo</a></li>
     </ul>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Vaihda tumma tai vaalea teema">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
@@ -42,7 +42,7 @@
     <p>Selvitän vian syyn, korjaan sen ja kerron käyttäjälle selkeästi, mitä tapahtui. Kun kyse on isommasta tarpeesta, selvitän mitä käyttäjä oikeasti tarvitsee ja rakennan siihen toimivan ratkaisun.</p>
     <div class="actions">
       <a class="btn btn-primary" href="mailto:mire.abdirahman97@gmail.com">Lähetä sähköpostia</a>
-      <a class="btn" href="projects.html">Projektit</a>
+      <a class="btn" href="/projects">Projektit</a>
       <a class="btn" href="assets/Abdi-Mire-CV.pdf" download>Lataa CV</a>
     </div>
     <dl class="facts">
@@ -62,7 +62,7 @@
       <div>
         <p>Kuvitteellisen konsulttiyrityksen sähköpostipyyntöjen tilalle tehtiin pyyntölomake, keston mukaan etenevä hyväksyntäreitti ja roolipohjainen Service Portal. Toimin liiketoiminta-analyytikkona viiden hengen tiimissä Haaga-Helian ja Sofigaten ServiceNow/ITIL-kurssilla. Keräsin ja kirjasin vaatimukset asiakashaastattelussa. Tiimin ensimmäisessä versiossa ei vielä ollut portaalia, joten kokeilin rakentaa sen omaan kehitysinstanssiini Claude Coden avulla REST API:n kautta. Tarkistin muutokset, rakensin hyväksyntäflow'n itse ja testasin ratkaisun eri rooleilla. Loppuesityksessä demottiin minun versiotani.</p>
         <p>Tuotannossa lisäisin hyväksynnöille sijaisuudet ja eskalaation sekä integraation projektiohjelmaan.</p>
-        <a href="projects.html#servicenow-projektipyynnot">Katso projekti</a>
+        <a href="/projects#servicenow-projektipyynnot">Katso projekti</a>
       </div>
     </div>
   </article>
@@ -72,19 +72,19 @@
     <p class="title-note">Projektit omista labraympäristöistäni. Rakensin ne, rikoin ne tarkoituksella ja dokumentoin korjaukset.</p>
     <div class="grid">
       <article class="stage card">
-        <div class="text"><h3>”Internet ei toimi”</h3><dl><dt>Syy</dt><dd>Koneelle oli asetettu käsin väärä DNS-palvelin.</dd><dt>Korjaus</dt><dd>Palautin asetuksen automaattiseksi ja tyhjensin DNS-välimuistin.</dd></dl><a href="projects.html#tyoaseman-kayttoonotto">Katso tapaus</a></div>
+        <div class="text"><h3>”Internet ei toimi”</h3><dl><dt>Syy</dt><dd>Koneelle oli asetettu käsin väärä DNS-palvelin.</dd><dt>Korjaus</dt><dd>Palautin asetuksen automaattiseksi ja tyhjensin DNS-välimuistin.</dd></dl><a href="/projects#tyoaseman-kayttoonotto">Katso tapaus</a></div>
         <figure><picture><source media="(max-width:860px)" srcset="assets/cases/01-vika-puhelin.png" width="960" height="600"><img src="assets/cases/01-vika-rajaus.png" width="1280" height="800" alt="Komentokehote: nimihaku epäonnistuu, ping 8.8.8.8 onnistuu" loading="lazy"></picture></figure>
       </article>
       <article class="stage card">
-        <div class="text"><h3>”En pääse kirjautumaan”</h3><dl><dt>Syy</dt><dd>Tili oli lukittunut liian monen väärän salasanan jälkeen.</dd><dt>Korjaus</dt><dd>Avasin lukituksen Active Directoryssa ja testasin kirjautumisen.</dd></dl><a href="projects.html#active-directory">Katso tapaus</a></div>
+        <div class="text"><h3>”En pääse kirjautumaan”</h3><dl><dt>Syy</dt><dd>Tili oli lukittunut liian monen väärän salasanan jälkeen.</dd><dt>Korjaus</dt><dd>Avasin lukituksen Active Directoryssa ja testasin kirjautumisen.</dd></dl><a href="/projects#active-directory">Katso tapaus</a></div>
         <figure><picture><source media="(max-width:860px)" srcset="assets/cases/02-vika-puhelin.png" width="960" height="600"><img src="assets/cases/02-vika-rajaus.png" width="1280" height="800" alt="Kirjautumisruutu ilmoittaa, että tili on lukittu" loading="lazy"></picture></figure>
       </article>
       <article class="stage card">
-        <div class="text"><h3>”En löydä yrityksen palveluita”</h3><dl><dt>Syy</dt><dd>Työasema kysyi sisäisiä nimiä julkiselta DNS-palvelimelta.</dd><dt>Korjaus</dt><dd>Osoitin DNS:n takaisin toimialueen ohjauskoneeseen.</dd></dl><a href="projects.html#dns-dhcp">Katso tapaus</a></div>
+        <div class="text"><h3>”En löydä yrityksen palveluita”</h3><dl><dt>Syy</dt><dd>Työasema kysyi sisäisiä nimiä julkiselta DNS-palvelimelta.</dd><dt>Korjaus</dt><dd>Osoitin DNS:n takaisin toimialueen ohjauskoneeseen.</dd></dl><a href="/projects#dns-dhcp">Katso tapaus</a></div>
         <figure><picture><source media="(max-width:860px)" srcset="assets/cases/03-vika-puhelin.png" width="960" height="600"><img src="assets/cases/03-vika-rajaus.png" width="1280" height="800" alt="nslookup julkiselta DNS-palvelimelta ei löydä toimialueen ohjauskonetta" loading="lazy"></picture></figure>
       </article>
       <article class="stage card">
-        <div class="text"><h3>”En pääse HR-kansioon”</h3><dl><dt>Syy</dt><dd>Käyttäjä puuttui HR_RW-ryhmästä. Kansion oikeudet olivat kunnossa.</dd><dt>Korjaus</dt><dd>Lisäsin käyttäjän ryhmään, ja kansio aukesi uudelleen kirjautumisen jälkeen.</dd></dl><a href="projects.html#tiedostopalvelut">Katso tapaus</a></div>
+        <div class="text"><h3>”En pääse HR-kansioon”</h3><dl><dt>Syy</dt><dd>Käyttäjä puuttui HR_RW-ryhmästä. Kansion oikeudet olivat kunnossa.</dd><dt>Korjaus</dt><dd>Lisäsin käyttäjän ryhmään, ja kansio aukesi uudelleen kirjautumisen jälkeen.</dd></dl><a href="/projects#tiedostopalvelut">Katso tapaus</a></div>
         <figure><picture><source media="(max-width:860px)" srcset="assets/cases/04-vika-puhelin.png" width="960" height="600"><img src="assets/cases/04-vika-rajaus.png" width="1280" height="800" alt="Verkkovirhe: ei oikeutta avata HR-kansiota" loading="lazy"></picture></figure>
       </article>
     </div>
@@ -101,7 +101,7 @@
         <dt>Dokumentoin</dt><dd>Kirjaan syyn ja ratkaisun, jotta seuraava löytää ne.</dd>
       </dl>
       <figure class="message"><figcaption>Näin kertoisin käyttäjälle lukitusta tilistä</figcaption><blockquote>Hei! Tilisi lukittui, koska salasana meni väärin liian monta kertaa. Avasin lukituksen, joten voit kirjautua nyt. Jos salasana on hukassa, nollataan se yhdessä.</blockquote></figure>
-      <a href="about.html">Lue lisää minusta</a>
+      <a href="/about">Lue lisää minusta</a>
     </div>
   </section>
 
