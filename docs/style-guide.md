@@ -23,7 +23,7 @@ Defined in `:root` and `:root[data-theme="dark"]`:
 | `--signal` | `#2f6f6b` | `#5fc4bd` | Accent (links, focus, hover) — intentionally lighter in dark mode for contrast |
 | `--signal-solid` | `#2f6f6b` | `#2f6f6b` | Solid accent fills (primary button bg) — stays the same value in both modes |
 | `--signal-tint` | `rgba(47,111,107,.08)` | `rgba(95,196,189,.1)` | Hover backgrounds (row-link hover) |
-| `--status-ok` | `#3f8f5f` | `#4ecb82` | "Open to work" dot, "Resolved" status |
+| `--status-ok` | `#3f8f5f` | `#4ecb82` | Hero status dot, "Resolved" status |
 | `--rule` | `rgba(20,23,28,.13)` | `rgba(255,255,255,.12)` | All hairline borders |
 | `--max-width` | `760px` | — | Reading-width container (Home, About, Resume prose) |
 
@@ -147,7 +147,7 @@ as `.status-dot`, sized down to match the `0.72rem` line it sits in.)
 - The metadata line is mono, `var(--slate)`, `0.72rem` (matches `.row-tags` — see §2).
 - "Status: Resolved" reuses `--status-ok` and the `.status-dot` markup, but **static, not
   pulsing** — drop the `@keyframes pulse` animation for this reuse. The pulse is reserved for
-  the single "open to work" hero indicator; four-plus simultaneously pulsing dots down a
+  the single hero status indicator; four-plus simultaneously pulsing dots down a
   project list would read as busy/decorative, which Guardrail #3 (motif stays accent-only)
   rules out. A still dot + colored text is enough to signal status here.
 - If a future project isn't finished, use `Status: In Progress` in `var(--slate)` (no dot, or
@@ -158,7 +158,7 @@ as `.status-dot`, sized down to match the `0.72rem` line it sits in.)
   system to maintain.
 - This is the single most important differentiator in the whole system: it reframes each
   project as a ticket record rather than a dev-portfolio "tech stack badge" card, which reads
-  immediately to a non-technical hiring manager and cannot be mistaken for a generic template.
+  immediately to a non-technical reader and cannot be mistaken for a generic template.
 - Stays a flat row list at all viewport widths. If entry count grows, add rows, not a grid (see
   §1.2 for the one exception — a single `--surface` wrapper around the whole list, not per-row
   cards).
@@ -245,7 +245,7 @@ mire@it-support:~/projects$
   `aria-hidden="true"`). A screen reader has no reason to announce
   `mire@it-support:~/projects$` literally on every page.
 
-### 4.5 New: Home "why hire me" proof strip
+### 4.5 New: Home proof strip
 
 A short highlight strip on Home, above or below the hero `.info-panel`. Reuses the
 `.info-panel`/`.spec-row` grammar (label/value `dl` pairs, hairline top/bottom borders) rather
@@ -275,7 +275,7 @@ generic AI-template look or a flashy dev-portfolio look as it grows to 4 pages.
 3. **The terminal/ticket motif stays accent-only.** One page-kicker line per inner page, one
    ticket-metadata line per project entry — never a full fake-terminal window, ASCII art
    border, or blinking cursor. Overusing this motif turns a credible, restrained identity into
-   a gimmick, which works against the hiring-manager audience this site is built for.
+   a gimmick, which works against the audience this site is built for.
 4. **One accent color.** Continue using `--signal` (teal) as the only accent, plus
    `--status-ok` (green) strictly for "resolved/complete/open" status indicators. No
    additional colors, no color-coded tag chips.
